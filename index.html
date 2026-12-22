@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>我的網站總集</title>
+<meta name="claude:search" content="個人作品的網站總目錄，收錄考試題庫、教學遊戲、3D 遊戲、簡報和小工具。左邊是依分類排好的名稱，點一個，旁邊就用那個網站自己的顏色顯示完整畫面、介紹、可以做什麼和連結。也可稱為作品集、網站導覽、連結頁。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121314);--ink:light-dark(#16181a,#f2f2f0);--sub:light-dark(#65696d,#a0a4a8);--on:light-dark(#eef0f1,#232628)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}
+h1{font-size:32px;font-weight:900;line-height:1.2;padding:32px 20px 12px}
+#list{padding:0 10px 32px}
+h2{font-size:14px;font-weight:500;color:var(--sub);padding:20px 10px 6px}
+.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:7px 10px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--b);color:#fff;font-size:19px;font-weight:700}
+.nm{display:block;font-weight:700;line-height:1.35}
+.kd{display:block;font-size:13px;line-height:1.5;color:var(--sub)}
+.row:hover,.row[aria-expanded=true]{background:var(--on)}
+:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
+#show{position:relative;isolation:isolate;overflow:hidden;background:var(--b);color:#fff;padding:20px;margin:6px 0 14px;border-radius:16px}
+.glow{position:absolute;z-index:-1;inset:-80px;background:center/cover;filter:blur(50px) saturate(1.3);opacity:.24}
+.glow+.pic{margin:0}
+.shot{display:block;position:relative;aspect-ratio:var(--r);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #ffffff2e,0 18px 50px #0007}
+.shot img{display:block;width:100%;height:100%}
+.txt{position:relative;margin-top:20px}
+h3{font-size:26px;font-weight:900;line-height:1.25;text-wrap:balance}
+.txt p{margin-top:8px;max-width:32em}
+.txt ul{list-style:none;padding:0;margin-top:16px}
+.txt li{padding:7px 0;border-top:1px solid #ffffff38;font-size:15px;line-height:1.55}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;font-size:14px}
+.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 26px;border-radius:23px;background:#fff;color:#16181a;font-size:16px;font-weight:700;text-decoration:none}
+.go a:hover{background:#ffffffd9}
+@media(min-width:680px){
+html,body{height:100%;overflow:hidden}
+.in{height:100%;display:grid;grid-template:auto minmax(0,1fr)/clamp(236px,27vw,340px) minmax(0,1fr)}
+#cols{display:contents}
+h1{font-size:clamp(24px,2.4vw,32px);padding:28px 20px 6px}
+#list{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8886 transparent}
+#show{grid-area:1/2/3/3;margin:0;border-radius:0;display:flex;flex-direction:column;gap:clamp(14px,3vh,30px);padding:clamp(18px,4.5vh,48px) clamp(22px,4vw,64px)}
+.pic{flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center start}
+.shot{width:min(100cqw,100cqh*var(--r))}
+.txt{flex:none;margin:0}
+h3{font-size:clamp(24px,2.7vw,38px)}}
+@media(min-width:1000px){.txt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:end}.txt ul{margin:0}}
+@media(min-width:680px) and (max-height:640px){.txt li{padding:3px 0;font-size:14px}.go{margin-top:10px}.txt p{margin-top:4px;font-size:15px}.txt ul{margin-top:8px}}
+</style></head><body><div class="in">
+<h1>我的網站總集</h1>
+<div id="cols"><main id="list"></main><div id="show" aria-live="polite"></div></div></div>
+<script>
+{
+const G='https://102938374jdk.github.io/';
+const cats=[['study','考試與讀書'],['teach','教學遊戲'],['game','遊戲'],['slide','簡報'],['tool','生活工具']];
+// 新增網站：照格式加一行。c 分類、n 名稱、b 底色（深色）、k 短標、u 網址、i 圖片檔名（放在 img 裡，不用裁，任何比例都會完整顯示）、d 介紹、f 可以做什麼、a 使用限制
+const S=[
+{c:'study',n:'教檢教甄題庫',b:'#1d2a6b',k:'歷屆試題練習',u:G+'teacher-exam-bank/',i:'teacher',d:'教師資格考試和臺北市國中教師甄試的歷屆試題練習站，也有自編課本。',f:['整份模擬考，或一題一題練習','交卷後看解析，錯題自動收進錯題本','自訂組卷、寫筆記、加入讀書會']},
+{c:'study',n:'社工師・社工研究所複習網',b:'#1c4a3f',k:'國考與研究所',u:G+'social-work-exam/',i:'social',d:'準備社工師國考和社工研究所考試的複習站，有課本，也有歷屆試題。',f:['練習社工師國考與各校研究所考古題','讀八本課本，再依課本篩選題目','用錯題本、今日複習和筆記整理弱點']},
+{c:'study',n:'論文工作台',b:'#17324d',i:'thesis',k:'寫論文',u:G+'thesis-studio/',d:'寫論文用的工作台，文獻、草稿、資料和逐字稿放在同一個專案裡。',f:['管理文獻、撰寫草稿、保留版本紀錄','整理資料集並做統計','不登入就能用，登入後加密同步'],a:'第一次開啟要下載工具，需要等一下'},
+{c:'teach',n:'萬卷之境 3D',b:'#6b3f1c',k:'國中學科冒險',u:G+'algebra-cave-site/',i:'wanjuan',d:'國中學科冒險遊戲。在書本的世界裡探索、打怪、答題，前身是「代數洞窟」。',f:['答題取得能力，練習國中各科','探索地圖、打怪、製作裝備','建造自己的家園']},
+{c:'teach',n:'拾字行',b:'#0c4a4c',k:'古文與國學',u:G+'shizi-hang/',i:'shizi',d:'以活字印刷行為場景的國文遊戲，內容是國中、高中古文和國學常識。',f:['挑一篇課文，邊玩邊讀懂原文','練習國學常識','收藏名句，用錯題本複習']},
+{c:'teach',n:'學者對決',b:'#1f4543',k:'教育學者卡牌',u:G+'scholar-duel/',i:'duel',d:'以教育學者為主角的卡牌遊戲，答題換卡包，再組牌對戰。',f:['收集教育家、紀念小物和家具卡','答教育考題換卡包','和電腦或好友對戰'],a:'要登入，並經站長核准'},
+{c:'teach',n:'柴柴小警探：安全上網大冒險',b:'#1a4a9c',k:'低年級網路安全',u:G+'kids-cyber-safety-adventure/',i:'kids',d:'給國小一、二年級的網路安全模擬。小朋友在一台假電腦裡，練習分辨真實會遇到的陷阱。',f:['認出假中獎、陌生人搭訕、假下載和釣魚網站','全站有注音，可以朗讀','完成四項任務，拿徽章和可列印的獎狀']},
+{c:'game',n:'月沉里',b:'#4a1512',k:'3D 恐怖解謎',u:G+'yuechenli/',i:'yue',d:'中元夜的 3D 恐怖解謎。回到老社區，尋找失蹤的妹妹。',f:['找出三件遺物，解開紅門的密碼','用手電筒逼退紙人','走出兩種結局'],a:'有追逐、突發音效和閃爍燈光'},
+{c:'game',n:'森',b:'#24401f',k:'像素農場',u:G+'mori-game/',i:'mori',d:'世界樹旁的像素風農場遊戲，跟著季節過日子。',f:['捏出自己的主角','種田，跟著主線走','下礦坑冒險、鍛造、料理']},
+{c:'game',n:'APEX LAB 電競天賦測評',b:'#4d141d',k:'反應與準度測驗',u:G+'gaming-talent-lab/',i:'apex',d:'用七項小測驗，看看你的反應、準度和抗壓性適合打哪種位置。',f:['測反應、瞄準、手速和鍵盤連招','測多線操作、殘局抗壓和瞬間記憶','看雷達圖，或單項自由練習'],a:'用電腦玩比較準'},
+{c:'slide',n:'小安的情緒急救任務',b:'#8c3524',k:'情緒課試教',u:G+'emotion-trial-slides/',i:'emotion',d:'國中輔導課 15 分鐘試教的互動簡報，帶學生用實驗的眼光看「怎麼消氣」。',f:['跟著圓圈練習呼吸','比較發洩和冷靜哪個有效','設計自己的情緒急救卡']},
+{c:'slide',n:'ARCHED 論文報告',b:'#27406b',k:'論文報告',u:G+'arched-report-slides/',i:'arched',d:'報告一篇 2025 年的論文：以人為本、透明且協作的 AI 輔助教學設計框架。',f:['用網頁翻頁看完整報告','了解 ARCHED 框架的主張']},
+{c:'tool',n:'股票看板',b:'#24302c',i:'stock',k:'台股與美股',u:'https://stock-lens-fvlb.onrender.com/',d:'寫給新手看的台股、美股看板，介面和名詞解釋都是中文。',f:['看大盤、產業熱力圖和三大法人動向','用條件選股，比較最多四檔','看 K 線、財報和回測'],a:'太久沒人用會休眠，第一次開要等一下'}
+];
+// 圖片寬高比，沒列的就是 1.6（1280×800）
+const R={arched:1.778,emotion:1.778,yue:1.667};
+const $=i=>document.getElementById(i),wide=matchMedia('(min-width:680px)');let cur=0;
+$('list').innerHTML=cats.map(c=>`<section><h2>${c[1]}</h2>${S.map((s,i)=>s.c==c[0]?`<button class="row" id="s${i}" data-i="${i}" aria-controls="show"><span class="ic" style="--b:${s.b}" aria-hidden="true">${s.n[0]}</span><span><span class="nm">${s.n}</span><span class="kd">${s.k}</span></span></button>`:'').join('')}</section>`).join('');
+const place=()=>{if(wide.matches||cur<0)$('cols').append($('show'));else $('s'+cur).after($('show'))};
+const pick=i=>{cur=i;const s=S[i];document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-expanded',b.dataset.i==i));
+$('show').hidden=!s;
+if(s){$('show').style.setProperty('--b',s.b);$('show').innerHTML=`<div class="glow" style="background-image:url(img/${s.i}.jpg)"></div><div class="pic"><a class="shot" style="--r:${R[s.i]||1.6}" href="${s.u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/${s.i}.jpg" alt=""></a></div><div class="txt"><div><h3>${s.n}</h3><p>${s.d}</p><div class="go"><a href="${s.u}" target="_blank" rel="noopener">打開網站</a>${s.a?`<span>${s.a}</span>`:''}</div></div><ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}place()};
+$('list').addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;const i=+b.dataset.i;pick(i==cur&&!wide.matches?-1:i);if(!wide.matches&&cur>=0)b.scrollIntoView({block:'start'})});
+wide.addEventListener('change',()=>pick(wide.matches&&cur<0?0:cur));
+addEventListener('claude:export',e=>e.detail.setRows('#list',S.map(s=>({網站:s.n,分類:cats.find(c=>c[0]==s.c)[1],介紹:s.d,可以做什麼:s.f.join('；'),限制:s.a||'',連結:s.u}))));
+pick(0);
+}
+</script></body></html>
