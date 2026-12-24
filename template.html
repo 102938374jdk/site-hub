@@ -66,8 +66,10 @@ main{margin:0}#side{translate:-101% 0;visibility:hidden;transition:translate .25
 <div id="bar"><button id="menu" aria-label="開啟選單" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span>我的網站總集</span></div>
 <div id="shade"></div><nav id="side" aria-label="分類"></nav><main id="view" tabindex="-1"></main>
 <script>
-{
+(async()=>{
 /*DATA*/
+// 已關閉的網站不顯示（由 site-switch 控制台寫入 status 分支；讀不到就全部顯示）
+try{const r=await fetch('https://raw.githubusercontent.com/102938374jdk/site-hub/status/closed.json',{signal:AbortSignal.timeout(2500)});if(r.ok){const x=await r.json();for(let i=S.length;i--;)if(Object.hasOwn(x,S[i].i))S.splice(i,1)}}catch{}
 // 主畫面「今天想做什麼」：名稱、圖片代號（沒有的會自動略過）
 const WANT=[['準備考試',['teacher','social','law','psych']],['學新東西',['ling','aiatlas','words','langmarket']],['準備上課',['tools','lessons','slidestudio','crisis']],['帶學生玩',['shizi','psylab','wanjuan','kids']],['玩遊戲',['yue','mori','umbral','cityhall','moss','wind']],['放鬆一下',['lake','sound','magic','island']]];
 const NEW='counselor';
@@ -121,5 +123,5 @@ const go=()=>{const id=location.hash.slice(1),c=cs.find(x=>x[0]===id),s=by(id);c
  view.insertAdjacentHTML('beforeend','<footer class="pad">點「打開網站」會開新分頁。</footer>');
  document.title=(c?c[1]+'｜':s?s.n+'｜':'')+'我的網站總集';const on=c?id:s?s.c:'home';document.querySelectorAll('#side [data-k]').forEach(a=>a.dataset.k===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',()=>{go();view.focus({preventScroll:true})});go();
-}
+})();
 </script></body></html>

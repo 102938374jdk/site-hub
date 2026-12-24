@@ -66,7 +66,7 @@ main{margin:0}#side{translate:-101% 0;visibility:hidden;transition:translate .25
 <div id="bar"><button id="menu" aria-label="開啟選單" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span>我的網站總集</span></div>
 <div id="shade"></div><nav id="side" aria-label="分類"></nav><main id="view" tabindex="-1"></main>
 <script>
-{
+(async()=>{
 const G='https://102938374jdk.github.io/';
 const cats=[['study','考試與讀書'],['prep','備課工具'],['teach','教學遊戲'],['game','遊戲'],['slide','簡報'],['tool','生活工具']];
 // 新增網站：照格式加一行。c 分類、n 名稱、b 底色（深色）、k 短標、u 網址、i 圖片檔名（放在 img 裡，也是該頁網址，不可重複）、d 介紹、f 可以做什麼、a 使用限制
@@ -105,6 +105,8 @@ const S=[
 {c:'tool',n:'湖邊正念',b:'#7a3a2c',k:'呼吸與靜心',u:G+'mindfulness-lake/',i:'lake',d:'選一個現在的狀態，跟著做幾分鐘的小練習。平常想休息、想專心，或緊張、睡不著都能用。',f:['跟著呼吸、伸展、五感等 21 個練習','一天一個，做完十四天','老師可以直接投影，帶全班做']},
 {c:'tool',n:'股票看板',b:'#24302c',i:'stock',k:'台股與美股',u:'https://stock-lens-fvlb.onrender.com/',d:'寫給新手看的台股、美股看板，介面和名詞解釋都是中文。',f:['看大盤、產業熱力圖和三大法人動向','用條件選股，比較最多四檔','看 K 線、財報和回測'],a:'太久沒人用會休眠，第一次開要等一下'}
 ];
+// 已關閉的網站不顯示（由 site-switch 控制台寫入 status 分支；讀不到就全部顯示）
+try{const r=await fetch('https://raw.githubusercontent.com/102938374jdk/site-hub/status/closed.json',{signal:AbortSignal.timeout(2500)});if(r.ok){const x=await r.json();for(let i=S.length;i--;)if(Object.hasOwn(x,S[i].i))S.splice(i,1)}}catch{}
 // 主畫面「今天想做什麼」：名稱、圖片代號（沒有的會自動略過）
 const WANT=[['準備考試',['teacher','social','law','psych']],['學新東西',['ling','aiatlas','words','langmarket']],['準備上課',['tools','lessons','slidestudio','crisis']],['帶學生玩',['shizi','psylab','wanjuan','kids']],['玩遊戲',['yue','mori','umbral','cityhall','moss','wind']],['放鬆一下',['lake','sound','magic','island']]];
 const NEW='counselor';
@@ -158,5 +160,5 @@ const go=()=>{const id=location.hash.slice(1),c=cs.find(x=>x[0]===id),s=by(id);c
  view.insertAdjacentHTML('beforeend','<footer class="pad">點「打開網站」會開新分頁。</footer>');
  document.title=(c?c[1]+'｜':s?s.n+'｜':'')+'我的網站總集';const on=c?id:s?s.c:'home';document.querySelectorAll('#side [data-k]').forEach(a=>a.dataset.k===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',()=>{go();view.focus({preventScroll:true})});go();
-}
+})();
 </script></body></html>
