@@ -6,4 +6,8 @@ https://102938374jdk.github.io/site-hub/
 
 ## 新增網站
 
-在 `index.html` 的 `S` 陣列照格式加一行，圖片放進 `img`。圖片比例不是 1280×800 的話，在 `R` 補上寬高比。
+1. 圖片（1280×800）放進 `img`。
+2. 在 `sites.js` 的 `S` 陣列照格式加一行。
+3. 執行 `node build.cjs`，產生 `index.html`（不要直接改 `index.html`，版面在 `template.html`）。
+
+主畫面的「最新」按鈕和「今天想做什麼」在 `template.html` 的 `NEW`、`WANT`。
