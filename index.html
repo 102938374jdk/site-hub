@@ -1,64 +1,82 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <title>我的網站總集</title>
-<meta name="claude:search" content="個人作品的網站總目錄，收錄考試題庫、教學遊戲、3D 遊戲、簡報和小工具。左邊是依分類排好的名稱，點一個，旁邊就用那個網站自己的顏色顯示完整畫面、介紹、可以做什麼和連結。也可稱為作品集、網站導覽、連結頁。">
+<meta name="claude:search" content="個人作品的網站總目錄，收錄考試題庫、教學遊戲、3D 遊戲、簡報和小工具。主畫面是一條插畫商店街，左側選單切換分類，每個網站有自己的介紹頁，附畫面、可以做什麼和連結。也可稱為作品集、網站導覽、連結頁。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#121314);--ink:light-dark(#16181a,#f2f2f0);--sub:light-dark(#65696d,#a0a4a8);--on:light-dark(#eef0f1,#232628)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#111c2b);--side:light-dark(#fff,#0d1622);--ink:light-dark(#17304a,#eef4f8);--sub:light-dark(#54697d,#a6b8c8);--line:light-dark(#d9e4ea,#2b3c50);--sky:light-dark(#a8def2,#1c3355);--cloud:light-dark(#d3f0fa,#29446c);--road:light-dark(#17304a,#080f19);--soft:light-dark(#eaf6fb,#1a2a3e);--red:#d8402b;--on:light-dark(#17304a,#2f66b3);--wall:light-dark(#fff6e3,#d9cdb8);--glass:light-dark(#d9f3fb,#ffe08a);--sun:light-dark(#ffd23f,#f5efcf)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0}
-h1{font-size:32px;font-weight:900;line-height:1.2;padding:32px 20px 12px}
-#list{padding:0 10px 32px}
-h2{font-size:14px;font-weight:500;color:var(--sub);padding:20px 10px 6px}
-.row{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:7px 10px;border:0;border-radius:12px;background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
-.ic{flex:none;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--b);color:#fff;font-size:19px;font-weight:700}
-.nm{display:block;font-weight:700;line-height:1.35}
-.kd{display:block;font-size:13px;line-height:1.5;color:var(--sub)}
-.row:hover,.row[aria-expanded=true]{background:var(--on)}
-:focus-visible{outline:3px solid #3b82f6;outline-offset:2px}
-#show{position:relative;isolation:isolate;overflow:hidden;background:var(--b);color:#fff;padding:20px;margin:6px 0 14px;border-radius:16px}
-.glow{position:absolute;z-index:-1;inset:-80px;background:center/cover;filter:blur(50px) saturate(1.3);opacity:.24}
-.glow+.pic{margin:0}
-.shot{display:block;position:relative;aspect-ratio:var(--r);border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #ffffff2e,0 18px 50px #0007}
-.shot img{display:block;width:100%;height:100%}
-.txt{position:relative;margin-top:20px}
-h3{font-size:26px;font-weight:900;line-height:1.25;text-wrap:balance}
-.txt p{margin-top:8px;max-width:32em}
-.txt ul{list-style:none;padding:0;margin-top:16px}
-.txt li{padding:7px 0;border-top:1px solid #ffffff38;font-size:15px;line-height:1.55}
-.go{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px;font-size:14px}
-.go a{display:inline-flex;align-items:center;min-height:46px;padding:0 26px;border-radius:23px;background:#fff;color:#16181a;font-size:16px;font-weight:700;text-decoration:none}
-.go a:hover{background:#ffffffd9}
-@media(min-width:680px){
-html,body{height:100%;overflow:hidden}
-.in{height:100%;display:grid;grid-template:auto minmax(0,1fr)/clamp(236px,27vw,340px) minmax(0,1fr)}
-#cols{display:contents}
-h1{font-size:clamp(24px,2.4vw,32px);padding:28px 20px 6px}
-#list{overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8886 transparent}
-#show{grid-area:1/2/3/3;margin:0;border-radius:0;display:flex;flex-direction:column;gap:clamp(14px,3vh,30px);padding:clamp(18px,4.5vh,48px) clamp(22px,4vw,64px)}
-.pic{flex:1 1 0;min-height:0;container-type:size;display:grid;place-items:center start}
-.shot{width:min(100cqw,100cqh*var(--r))}
-.txt{flex:none;margin:0}
-h3{font-size:clamp(24px,2.7vw,38px)}}
-@media(min-width:1000px){.txt{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);align-items:end}.txt ul{margin:0}}
-@media(min-width:680px) and (max-height:640px){.txt li{padding:3px 0;font-size:14px}.go{margin-top:10px}.txt p{margin-top:4px;font-size:15px}.txt ul{margin-top:8px}}
-</style></head><body><div class="in">
-<h1>我的網站總集</h1>
-<div id="cols"><main id="list"></main><div id="show" aria-live="polite"></div></div></div>
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0}h1,h2,h3{font-weight:900;line-height:1.2;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #2b7bd8;outline-offset:3px}main:focus{outline:0}
+/* 側欄 */
+#side{position:fixed;inset:0 auto 0 0;width:224px;background:var(--side);border-right:1px solid var(--line);padding:22px 12px;overflow-y:auto;z-index:5}
+#side a{display:flex;align-items:center;gap:12px;min-height:48px;padding:4px 14px;margin-bottom:3px;border-radius:10px;text-decoration:none;font-weight:500}
+#side a.logo{font-weight:900;font-size:18px;margin-bottom:14px;padding-inline:8px;gap:10px}.logo svg{width:32px;height:32px}
+#side a:not(.logo):hover{background:var(--soft)}#side a[aria-current]:not(.logo){background:var(--on);color:#fff}
+#side small{margin-inline-start:auto;font-size:14px;opacity:.75}
+.i{width:21px;height:21px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#bar,#shade{display:none}
+main{margin-inline-start:224px;min-height:100vh;display:flex;flex-direction:column}
+/* 主視覺 */
+.hero{background:var(--sky);position:relative;overflow:hidden}
+.pad{padding-inline:clamp(18px,4vw,60px)}
+.home{display:flex;flex-direction:column}
+.home .txt{display:flex;justify-content:space-between;align-items:end;gap:24px 40px;flex-wrap:wrap;padding-block:clamp(28px,5.5vh,56px) clamp(20px,3vh,34px)}
+.hero h1{font-size:clamp(36px,4.6vw,60px)}.hero h1+p{font-size:19px;margin-top:10px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:52px;padding:6px 24px;border-radius:10px;background:var(--red);color:#fff;border:0;font-weight:700;text-decoration:none}
+.btn:hover{background:#b93220}.btn.b2{background:var(--bg);color:var(--ink)}.btn.b2:hover{background:var(--soft)}
+.street{display:block;width:100%;height:auto;min-height:200px;max-height:540px;overflow:visible}
+/* 分類與網站 */
+.sec{padding-block:clamp(30px,5vh,54px)}
+.sec h2{font-size:clamp(23px,2.4vw,29px);margin-bottom:16px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.chips button{min-height:46px;padding:4px 20px;border-radius:23px;border:2px solid var(--line);background:none;font-weight:700}
+.chips button:hover{border-color:var(--ink)}.chips button[aria-pressed=true]{background:var(--on);border-color:var(--on);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:30px 24px}
+.card{text-decoration:none;display:block}
+.card .im{display:block;aspect-ratio:1.6;border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line)}
+.card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transition:scale .3s}
+.card:hover img{scale:1.035}.card b{display:block;font-size:19px;font-weight:900;line-height:1.35;margin-top:12px}.card:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}.card i{font-style:normal;color:var(--sub);font-size:15px}
+.cat{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:24px}
+.cat .txt{padding-block:36px;align-self:center}.cat svg{display:block;height:clamp(200px,34vh,300px);width:auto;margin-inline-end:4vw;overflow:visible}
+.one{color:#fff;background:var(--b)}
+.one .pad{padding-block:clamp(18px,3vh,30px) clamp(30px,6vh,60px)}
+.back{display:inline-flex;align-items:center;gap:8px;min-height:44px;text-decoration:none;font-weight:500}.back:hover{text-decoration:underline}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(24px,4vw,56px);align-items:center;margin-top:12px}
+.duo h1{font-size:clamp(30px,3.3vw,46px)}.duo p{margin-top:14px;font-size:18px}.duo .btn{margin-top:24px;background:#fff;color:#17304a}.duo .btn:hover{background:#ffe08a}
+.duo .shot{display:block;border-radius:12px;overflow:hidden;box-shadow:0 0 0 1px #ffffff40,0 14px 30px #0005}.shot img{display:block;width:100%;height:auto}
+.facts{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px 32px}
+.facts li{display:flex;gap:12px;font-weight:500;font-size:18px;line-height:1.55}.facts .i{color:var(--red);margin-top:4px;stroke-width:3}
+.note{margin-top:22px;color:var(--sub)}
+footer{margin-top:auto;border-top:1px solid var(--line);padding-block:20px;color:var(--sub);font-size:15px}
+@media(max-width:900px){
+#bar{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:3;background:var(--side);border-bottom:1px solid var(--line);padding:6px 12px;font-weight:900}
+#bar button{width:48px;height:48px;border:0;background:none;display:grid;place-items:center}
+main{margin:0}#side{translate:-101% 0;visibility:hidden;transition:translate .25s,visibility 0s .25s;width:min(270px,84vw)}
+.open #side{translate:0 0;visibility:visible;transition:translate .25s}.open #shade{display:block;position:fixed;inset:0;background:#0008;z-index:4}
+.duo{grid-template-columns:minmax(0,1fr)}.duo .shot{grid-row:1}}
+@media(max-width:560px){.street{height:215px}.cat{grid-template-columns:minmax(0,1fr)}.cat .txt{padding-block:26px 0}.cat svg{height:190px;margin:auto}.grid{gap:26px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<div id="bar"><button id="menu" aria-label="開啟選單" aria-expanded="false" aria-controls="side"><svg class="i" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><span>我的網站總集</span></div>
+<div id="shade"></div><nav id="side" aria-label="分類"></nav><main id="view" tabindex="-1"></main>
 <script>
 {
 const G='https://102938374jdk.github.io/';
 const cats=[['study','考試與讀書'],['prep','備課工具'],['teach','教學遊戲'],['game','遊戲'],['slide','簡報'],['tool','生活工具']];
-// 新增網站：照格式加一行。c 分類、n 名稱、b 底色（深色）、k 短標、u 網址、i 圖片檔名（放在 img 裡，不用裁，任何比例都會完整顯示）、d 介紹、f 可以做什麼、a 使用限制
+// 新增網站：照格式加一行。c 分類、n 名稱、b 底色（深色）、k 短標、u 網址、i 圖片檔名（放在 img 裡，也是該頁網址，不可重複）、d 介紹、f 可以做什麼、a 使用限制
 const S=[
 {c:'study',n:'教檢教甄題庫',b:'#1d2a6b',k:'歷屆試題練習',u:G+'teacher-exam-bank/',i:'teacher',d:'教師資格考試和臺北市國中教師甄試的歷屆試題練習站，也有自編課本。',f:['整份模擬考，或一題一題練習','交卷後看解析，錯題自動收進錯題本','自訂組卷、寫筆記、加入讀書會']},
 {c:'study',n:'社工師・社工研究所複習網',b:'#1c4a3f',k:'國考與研究所',u:G+'social-work-exam/',i:'social',d:'準備社工師國考和社工研究所考試的複習站，有課本，也有歷屆試題。',f:['練習社工師國考與各校研究所考古題','讀八本課本，再依課本篩選題目','用錯題本、今日複習和筆記整理弱點']},
 {c:'study',n:'律師國考・法律研究所複習網',b:'#4f1d27',k:'國考與研究所',u:G+'law-exam/',i:'law',d:'準備律師國考和法律研究所考試的複習站，有課本，也有歷屆試題。',f:['練習 100～115 年律師國考與五所法律研究所考古題','讀十六本課本，再依課本篩選題目','用錯題本、今日複習和筆記整理弱點']},
 {c:'study',n:'心理師・心理研究所複習網',b:'#2a2a5a',k:'國考與研究所',u:G+'psych-exam/',i:'psych',d:'準備諮商、臨床心理師國考和心理研究所考試的複習站，有課本，也有歷屆試題。',f:['練習 91～115 年心理師國考與臺大、成大研究所考古題','讀十二本課本，再依課本篩選題目','用錯題本、今日複習和筆記整理弱點']},
 {c:'study',n:'論文工作台',b:'#17324d',i:'thesis',k:'寫論文',u:G+'thesis-studio/',d:'寫論文用的工作台，文獻、草稿、資料和逐字稿放在同一個專案裡。',f:['管理文獻、撰寫草稿、保留版本紀錄','整理資料集並做統計','不登入就能用，登入後加密同步'],a:'第一次開啟要下載工具，需要等一下'},
+{c:'study',n:'語言學入門',b:'#5b1b62',k:'認識語言怎麼運作',u:G+'linguistics-intro/',i:'ling',d:'給初學者的語言學學習站。從一句「你吃飽了嗎」開始，用十二章認識聲音、句子、意思和大腦。',f:['看口腔圖學發音，聽元音和聲調','點開課文裡的專有名詞，馬上看到白話解釋','每章做三題小測驗，查 187 個名詞'],a:'內容經過簡化，寫報告請引用原始文獻'},
 {c:'study',n:'字根五感單字',b:'#6b4a00',k:'字根記單字',u:G+'word-senses/',i:'words',d:'用字根、圖片和五感記英文單字，收錄兩萬個單字，每個都有 KK 音標和發音。',f:['看圖學字根，用心智圖記一整串單字','查意思、例句、介系詞用法和混淆字','練習會考、學測原題和自編題，寫筆記']},
 {c:'study',n:'語言夜市',b:'#6a1536',k:'東南亞語、日語和韓語',u:G+'lang-market/',i:'langmarket',d:'用字根學馬來、泰、越南、印尼、菲律賓、柬埔寨、日、韓八種語言，每種收錄一萬個單字。',f:['看圖和記憶句學字根，用心智圖記一整串單字','學字母發音、生活句、句型和對話','做小測驗、寫五感筆記，照進度複習'],a:'發音是電腦合成語音'},
 {c:'study',n:'碼島航海',b:'#0b4650',k:'學寫程式',u:G+'code-isles/',i:'codeisles',d:'從入門到專家的程式語言學習站，像航海一樣一座島一座島學。八種語言，每種 510 堂課。',f:['學 Python、JavaScript、網頁、SQL、C++、Java、Go 和 Rust','讀程式、填空、抓蟲、排序，也能直接在網頁寫程式執行','打海怪、走機器人迷宮、比打字，錯題會排進複習'],a:'C++、Java、Go、Rust 不能在網頁上執行'},
@@ -84,17 +102,58 @@ const S=[
 {c:'tool',n:'湖邊正念',b:'#7a3a2c',k:'呼吸與靜心',u:G+'mindfulness-lake/',i:'lake',d:'選一個現在的狀態，跟著做幾分鐘的小練習。平常想休息、想專心，或緊張、睡不著都能用。',f:['跟著呼吸、伸展、五感等 21 個練習','一天一個，做完十四天','老師可以直接投影，帶全班做']},
 {c:'tool',n:'股票看板',b:'#24302c',i:'stock',k:'台股與美股',u:'https://stock-lens-fvlb.onrender.com/',d:'寫給新手看的台股、美股看板，介面和名詞解釋都是中文。',f:['看大盤、產業熱力圖和三大法人動向','用條件選股，比較最多四檔','看 K 線、財報和回測'],a:'太久沒人用會休眠，第一次開要等一下'}
 ];
-// 圖片寬高比，沒列的就是 1.6（1280×800）
-const R={arched:1.778,emotion:1.778,yue:1.667};
-const $=i=>document.getElementById(i),wide=matchMedia('(min-width:680px)');let cur=0;
-$('list').innerHTML=cats.map(c=>`<section><h2>${c[1]}</h2>${S.map((s,i)=>s.c==c[0]?`<button class="row" id="s${i}" data-i="${i}" aria-controls="show"><span class="ic" style="--b:${s.b}" aria-hidden="true">${s.n[0]}</span><span><span class="nm">${s.n}</span><span class="kd">${s.k}</span></span></button>`:'').join('')}</section>`).join('');
-const place=()=>{if(wide.matches||cur<0)$('cols').append($('show'));else $('s'+cur).after($('show'))};
-const pick=i=>{cur=i;const s=S[i];document.querySelectorAll('.row').forEach(b=>b.setAttribute('aria-expanded',b.dataset.i==i));
-$('show').hidden=!s;
-if(s){$('show').style.setProperty('--b',s.b);$('show').innerHTML=`<div class="glow" style="background-image:url(img/${s.i}.jpg)"></div><div class="pic"><a class="shot" style="--r:${R[s.i]||1.6}" href="${s.u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/${s.i}.jpg" alt=""></a></div><div class="txt"><div><h3>${s.n}</h3><p>${s.d}</p><div class="go"><a href="${s.u}" target="_blank" rel="noopener">打開網站</a>${s.a?`<span>${s.a}</span>`:''}</div></div><ul>${s.f.map(x=>`<li>${x}</li>`).join('')}</ul></div>`}place()};
-$('list').addEventListener('click',e=>{const b=e.target.closest('.row');if(!b)return;const i=+b.dataset.i;pick(i==cur&&!wide.matches?-1:i);if(!wide.matches&&cur>=0)b.scrollIntoView({block:'start'})});
-wide.addEventListener('change',()=>pick(wide.matches&&cur<0?0:cur));
-addEventListener('claude:export',e=>e.detail.setRows('#list',S.map(s=>({網站:s.n,分類:cats.find(c=>c[0]==s.c)[1],介紹:s.d,可以做什麼:s.f.join('；'),限制:s.a||'',連結:s.u}))));
-pick(0);
+// 主畫面「今天想做什麼」：名稱、圖片代號（沒有的會自動略過）
+const WANT=[['準備考試',['teacher','social','law','psych']],['學新東西',['ling','words','langmarket','codeisles']],['準備上課',['tools','lessons','slidestudio','crisis']],['帶學生玩',['shizi','psylab','wanjuan','kids']],['玩遊戲',['yue','mori','umbral','cityhall','moss','wind']],['放鬆一下',['lake','sound','magic','island']]];
+const NEW='ling';
+// 每類一間店：色、招牌圖示、介紹
+const SHOP={study:['#2f66b3','M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10','題庫、課本和學習站，照自己的進度讀。'],prep:['#2f8a63','M4 20l1-5L16 4l4 4L9 19zM13 7l4 4','給老師備課和處理事情用的工具。'],teach:['#e07b1f','M5 20V4M5 5h13l-3 4 3 4H5','可以帶全班玩，也能自己玩的學習遊戲。'],game:['#80479e','M7 8h10a4 4 0 014 5l-1 4a2 2 0 01-4 0l-1-1H9l-1 1a2 2 0 01-4 0l-1-4a4 4 0 014-5zM8 11v3M6.500 12.500h3M16 12.500h.01','恐怖、農場、動作、搞怪，都能直接在瀏覽器玩。'],slide:['#c8384f','M3 5h18v11H3zM12 16v4M8 20h8M10 8l5 2.500-5 2.500z','會動的簡報，還有現成模板。'],tool:['#17848c','M9 18V6l10-2v11M9 18a3 2.500 0 11-3-2.500A3 2.500 0 019 18zM19 15a3 2.500 0 11-3-2.500 3 2.500 0 013 2.500z','聽音樂、靜心、看資訊，平常用得到。']};
+const HOME='M4 11l8-7 8 7v9h-5v-6H9v6H4z',$=i=>document.getElementById(i),view=$('view'),root=document.documentElement;
+const ico=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
+const by=i=>S.find(s=>s.i===i),of=c=>S.filter(s=>s.c===c),cs=cats.filter(c=>of(c[0]).length);
+
+/* 店面：每間寬 160、底線 y=300 */
+const R=(x,y,w,h,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" rx="${r}" ${o}/>`,P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,Q=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`;
+const GOODS={
+study:()=>['#d8402b','#17304a','#ffd23f','#2f8a63','#e07b1f','#80479e','#17848c'].map((c,i)=>R(20+i*11,218-(i*7%13),9,34+(i*7%13),c,1)).join('')+R(16,252,86,4,'#17304a'),
+prep:()=>R(20,206,58,36,'#24503f',2,'stroke="#b98549" stroke-width="4"')+P('M28 218h26M28 227h38','none','stroke="#fff" stroke-width="3" stroke-linecap="round"')+Q(90,245,9,'#d8402b')+P('M90 236q1-7 7-8','none','stroke="#2f8a63" stroke-width="3"')+R(16,254,86,4,'#17304a'),
+teach:()=>R(20,234,22,20,'#d8402b',2)+R(44,234,22,20,'#2f66b3',2)+R(32,212,22,20,'#ffd23f',2)+P('M72 254l13-34 13 34z','#2f8a63')+Q(85,216,5,'#ffd23f')+R(16,254,86,4,'#17304a'),
+game:()=>P('M36 202h42l5 18-6 10v26H37V230l-6-10z','#80479e')+R(41,208,32,20,'#17304a',2)+P('M46 222h5v-5h6v-4h5','none','stroke="#8ff0c0" stroke-width="3"')+Q(50,238,3.5,'#ffd23f')+Q(63,238,3.5,'#d8402b')+R(16,254,86,4,'#17304a'),
+slide:()=>R(22,204,74,44,'#fff',2,'stroke="#17304a" stroke-width="4"')+P('M52 215l18 11-18 11z','#c8384f')+R(16,254,86,4,'#17304a'),
+tool:()=>R(20,230,48,24,'#b9652f',3)+Q(38,242,8,'#17304a')+Q(38,242,2.5,'#ffd23f')+P('M54 230q2-26 34-28v26q-22-4-28 4z','#ffd23f')+R(16,254,86,4,'#17304a')};
+const ROOF={
+study:c=>P('M6 96L80 44l74 52z',c)+Q(80,76,9,'var(--wall)'),
+prep:c=>R(4,84,152,14,c,2)+R(106,54,18,32,'#b9652f')+R(102,50,26,7,'#17304a'),
+teach:c=>P('M6 98V80h20V64h22V80h20V64h24V80h20V64h22V80h20v18z',c)+P('M80 66V28h26l-7 8 7 8H83','#ffd23f','stroke="#17304a" stroke-width="3"'),
+game:c=>P('M6 98Q10 48 80 46t74 52z',c)+Q(80,44,9,'#ffd23f'),
+slide:c=>P('M6 98V72h34V52h80v20h34v26z',c)+[30,55,80,105,130].map(x=>Q(x,86,4,'#ffd23f')).join(''),
+tool:c=>P('M4 98L26 62h108l22 36z',c)+[44,80,116].map(x=>P(`M${x-11} 98V80a11 11 0 0122 0v18z`,'var(--glass)')).join('')};
+const shop=(k,x=0)=>{const c=SHOP[k][0];return`<g transform="translate(${x} 0)">${R(8,96,144,204,'var(--wall)')}${P('M128 96h24v204h-24z','#17304a','opacity=".1"')}${ROOF[k](c)}
+${R(22,110,30,40,'var(--glass)',3)}${R(108,110,30,40,'var(--glass)',3)}${P('M37 110v40M123 110v40','none','stroke="var(--wall)" stroke-width="3"')}${Q(80,130,21,c)}<path transform="translate(66 116) scale(1.170)" d="${SHOP[k][1]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+${R(14,194,90,72,'var(--glass)')}${GOODS[k]()}${R(14,266,90,34,c)}${R(110,196,36,104,c,2)}${R(116,204,24,50,'var(--glass)',2)}${Q(117,266,3,'#ffd23f')}
+${[0,1,2,3,4,5,6,7].map(i=>P(`M${8+i*18} 166h18l0 24a9 9 0 01-18 0z`,i%2?'#fff':c)).join('')}${R(4,160,152,8,'#17304a',2)}</g>`};
+const tree=(x,s=1)=>`<g transform="translate(${x} 300) scale(${s})">${R(-5,-60,10,60,'#8a5a3a')}${Q(0,-92,38,'#3f9a62')}${Q(-14,-100,20,'#5cb377')}</g>`;
+const ground=w=>R(-3000,300,w+6000,16,'light-dark(#e7d9be,#5b6472)')+R(-3000,316,w+6000,80,'var(--road)');
+const street=()=>{const w=cs.length*164+150;return`<svg class="street" viewBox="0 0 ${w} 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="一條有${cs.length}間小店的街道">${Q(w-70,70,34,'var(--sun)')}<g fill="var(--cloud)">${[[-300,200],[-60,170],[180,215],[430,160],[700,205],[950,175],[1250,200]].map(([x,h])=>`<rect x="${x}" y="${300-h}" width="190" height="${h}"/><path d="M${x} ${300-h}l95-46 95 46z"/>`).join('')}</g>${tree(34,1.1)}${cs.map((c,i)=>shop(c[0],72+i*164)).join('')}${tree(w-32,1.2)}${tree(-90,1.3)}${tree(w+100,1.1)}${ground(w)}${P(`M-400 330H${w+400}`,'none','stroke="#fff" stroke-width="3" stroke-dasharray="26 20" opacity=".7"')}</svg>`};
+
+$('side').innerHTML=`<a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-hidden="true">${R(4,13,24,16,'var(--wall)')}${R(4,13,24,16,'none',0,'stroke="#17304a" stroke-width="1.5"')}${R(17,18,7,11,'#17304a')}${R(8,18,6,6,'#ffd23f')}${[0,1,2,3].map(i=>P(`M${2+i*7} 5h7v8a3.500 3.500 0 01-7 0z`,i%2?'#fff':'#d8402b','stroke="#17304a" stroke-width="1"')).join('')}</svg>我的網站總集</a>`+[['home','主畫面',HOME,''],...cs.map(c=>[c[0],c[1],SHOP[c[0]][1],of(c[0]).length])].map(a=>`<a href="#${a[0]}" data-k="${a[0]}">${ico(a[2])}${a[1]}<small>${a[3]}</small></a>`).join('');
+
+const card=s=>`<a class="card" href="#${s.i}"><span class="im"><img src="img/${s.i}.jpg" alt="" loading="lazy"></span><b>${s.n}</b><i>${s.k}</i></a>`;
+let want=0;
+const home=()=>{const n=by(NEW),W=WANT.map(([t,l])=>[t,l.map(by).filter(Boolean).slice(0,4)]).filter(x=>x[1].length);
+ view.innerHTML=`<section class="hero home"><div class="txt pad"><div><h1>我的網站總集</h1><p>${S.length} 個自己做的網站，有的拿來讀書，有的拿來玩。</p></div><div class="cta">${n?`<a class="btn" href="#${n.i}">最新：${n.n}</a>`:''}<button class="btn ${n?'b2':''}" id="lucky" type="button">隨便逛一間</button></div></div>${street()}</section><section class="sec pad"><h2>今天想做什麼？</h2><div class="chips">${W.map((x,i)=>`<button type="button" data-w="${i}">${x[0]}</button>`).join('')}</div><div class="grid" id="g"></div></section>`;
+ const draw=()=>{view.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===want));$('g').innerHTML=W[want][1].map(card).join('')};
+ view.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(b){want=+b.dataset.w;draw()}};$('lucky').onclick=()=>location.hash=S[Math.random()*S.length|0].i;draw()};
+const cat=c=>{view.innerHTML=`<section class="hero cat"><div class="txt pad"><h1>${c[1]}</h1><p>${SHOP[c[0]][2]}</p></div><svg viewBox="-20 20 200 300" aria-hidden="true">${shop(c[0])}${ground(160)}</svg></section><section class="sec pad"><div class="grid">${of(c[0]).map(card).join('')}</div></section>`};
+const site=s=>{const l=of(s.c).filter(x=>x!==s),k=l.length,at=of(s.c).indexOf(s),more=[...l.slice(at),...l.slice(0,at)].slice(0,4);
+ view.innerHTML=`<section class="one" style="--b:${s.b}"><div class="pad"><a class="back" href="#${s.c}">${ico('M15 5l-7 7 7 7')}${cats.find(c=>c[0]===s.c)[1]}</a><div class="duo"><div><h1>${s.n}</h1><p>${s.d}</p><a class="btn" href="${s.u}" target="_blank" rel="noopener">打開網站</a></div><a class="shot" href="${s.u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/${s.i}.jpg" alt=""></a></div></div></section><section class="sec pad"><h2>可以做什麼</h2><ul class="facts">${s.f.map(x=>`<li>${ico('M5 13l4 4L19 7')}<span>${x}</span></li>`).join('')}</ul>${s.a?`<p class="note">小提醒：${s.a}</p>`:''}</section>${k?`<section class="sec pad" style="padding-top:0"><h2>同一類的其他網站</h2><div class="grid">${more.map(card).join('')}</div></section>`:''}`};
+
+const menu=o=>{root.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
+$('menu').onclick=()=>{menu(true);$('side').querySelector('a').focus()};$('shade').onclick=()=>menu(false);
+$('side').onclick=e=>{if(e.target.closest('a'))menu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open')){menu(false);$('menu').focus()}});
+const go=()=>{const id=location.hash.slice(1),c=cs.find(x=>x[0]===id),s=by(id);c?cat(c):s?site(s):home();
+ view.insertAdjacentHTML('beforeend','<footer class="pad">點「打開網站」會開新分頁。</footer>');
+ document.title=(c?c[1]+'｜':s?s.n+'｜':'')+'我的網站總集';const on=c?id:s?s.c:'home';document.querySelectorAll('#side [data-k]').forEach(a=>a.dataset.k===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
+addEventListener('hashchange',()=>{go();view.focus({preventScroll:true})});go();
 }
 </script></body></html>
