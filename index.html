@@ -101,6 +101,7 @@ const S=[
 {c:'slide',n:'簡報配配看',b:'#6b4f00',k:'簡報模板庫',u:G+'slide-studio/',i:'slidestudio',d:'1,774 款會動的簡報模板，像挑衣服一樣搭配。每款都附 30 頁範例，免登入、免安裝。',f:['自選模板、配色、字型、版面和動態特效','有教育、研究所報告和論文口試專用的模板','匯出網頁、PPT 或 PDF，也能交給 AI 接著做'],a:'用電腦操作比較方便'},
 {c:'slide',n:'小安的情緒急救任務',b:'#8c3524',k:'情緒課試教',u:G+'emotion-trial-slides/',i:'emotion',d:'國中輔導課 15 分鐘試教的互動簡報，帶學生用實驗的眼光看「怎麼消氣」。',f:['跟著圓圈練習呼吸','比較發洩和冷靜哪個有效','設計自己的情緒急救卡']},
 {c:'slide',n:'ARCHED 論文報告',b:'#27406b',k:'論文報告',u:G+'arched-report-slides/',i:'arched',d:'報告一篇 2025 年的論文：以人為本、透明且協作的 AI 輔助教學設計框架。',f:['用網頁翻頁看完整報告','了解 ARCHED 框架的主張']},
+{c:'tool',n:'第一次自己住',b:'#5a2a4a',k:'初級大人必備技能',u:G+'first-home/',i:'firsthome',d:'給第一次搬出去住的人。租屋、報稅、勞健保、看病、管錢等 64 項生活技能，一步一步教。',f:['點開剖面公寓的房間，照步驟學','用 500 個小工具算薪水、電費，列清單、寫訊息','查今年的金額與規定，還有緊急電話'],a:'金額與規定查證到 2026 年 12 月 25 日，送件前以機關公告為準'},
 {c:'tool',n:'AI 模型圖鑑',b:'#0d4a48',k:'認識各種 AI',u:G+'ai-atlas/',i:'aiatlas',d:'介紹 27 個 AI，從 ChatGPT、DeepSeek 到台灣的 TAIDE 和手機就能跑的小模型，每個都有專屬機器人。',f:['看每個 AI 是誰做的、型號規格和優缺點','選一個用途，看適合的 AI','比較模型大小和價格，查名詞解釋'],a:'資料查到 2026 年 12 月 24 日'},
 {c:'tool',n:'聲音圖鑑',b:'#1f4a5c',k:'音樂與音效',u:G+'sound-atlas/',i:'sound',d:'可以搜尋的音樂與音效網站，收錄 1,250 個聲音，其中 1,058 首是可以整首聽完的長音樂。',f:['打字找風格，或照主題一頁一頁逛','讀書、放鬆、睡前時播長音樂','聽恐怖、搞笑、節慶等風格，收藏喜歡的曲子']},
 {c:'tool',n:'湖邊正念',b:'#7a3a2c',k:'呼吸與靜心',u:G+'mindfulness-lake/',i:'lake',d:'選一個現在的狀態，跟著做幾分鐘的小練習。平常想休息、想專心，或緊張、睡不著都能用。',f:['跟著呼吸、伸展、五感等 21 個練習','一天一個，做完十四天','老師可以直接投影，帶全班做']},
@@ -110,7 +111,7 @@ const S=[
 try{const r=await fetch('https://raw.githubusercontent.com/102938374jdk/site-hub/status/closed.json',{signal:AbortSignal.timeout(2500)});if(r.ok){const x=await r.json();for(let i=S.length;i--;)if(Object.hasOwn(x,S[i].i))S.splice(i,1)}}catch{}
 // 主畫面「今天想做什麼」：名稱、圖片代號（沒有的會自動略過）
 const WANT=[['準備考試',['teacher','social','law','psych']],['學新東西',['ling','aiatlas','words','langmarket']],['準備上課',['tools','lessons','slidestudio','crisis']],['帶學生玩',['shizi','psylab','wanjuan','kids']],['玩遊戲',['yue','mori','umbral','cityhall','moss','wind']],['放鬆一下',['lake','sound','magic','island']]];
-const NEW='counselor';
+const NEW='firsthome';
 // 每類一間店：色、招牌圖示、介紹
 const SHOP={study:['#2f66b3','M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10','題庫、課本和學習站，照自己的進度讀。'],prep:['#2f8a63','M4 20l1-5L16 4l4 4L9 19zM13 7l4 4','給老師備課和處理事情用的工具。'],teach:['#e07b1f','M5 20V4M5 5h13l-3 4 3 4H5','可以帶全班玩，也能自己玩的學習遊戲。'],game:['#80479e','M7 8h10a4 4 0 014 5l-1 4a2 2 0 01-4 0l-1-1H9l-1 1a2 2 0 01-4 0l-1-4a4 4 0 014-5zM8 11v3M6.500 12.500h3M16 12.500h.01','恐怖、農場、動作、搞怪，都能直接在瀏覽器玩。'],slide:['#c8384f','M3 5h18v11H3zM12 16v4M8 20h8M10 8l5 2.500-5 2.500z','會動的簡報，還有現成模板。'],tool:['#17848c','M9 18V6l10-2v11M9 18a3 2.500 0 11-3-2.500A3 2.500 0 019 18zM19 15a3 2.500 0 11-3-2.500 3 2.500 0 013 2.500z','聽音樂、靜心、看資訊，平常用得到。']};
 const HOME='M4 11l8-7 8 7v9h-5v-6H9v6H4z',$=i=>document.getElementById(i),view=$('view'),root=document.documentElement;
