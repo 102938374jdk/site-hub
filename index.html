@@ -68,7 +68,7 @@ main{margin:0}#side{translate:-101% 0;visibility:hidden;transition:translate .25
 <script>
 (async()=>{
 const G='https://102938374jdk.github.io/';
-const cats=[['study','考試與讀書'],['prep','備課工具'],['teach','教學遊戲'],['game','遊戲'],['slide','簡報'],['tool','生活工具']];
+const cats=[['study','考試與讀書'],['prep','備課工具'],['teach','教學遊戲'],['game','遊戲'],['slide','簡報'],['tool','生活工具'],['skill','Skill 外掛']];
 // 新增網站：照格式加一行。c 分類、n 名稱、b 底色（深色）、k 短標、u 網址、i 圖片檔名（放在 img 裡，也是該頁網址，不可重複）、d 介紹、f 可以做什麼、a 使用限制
 const S=[
 {c:'study',n:'教檢教甄題庫',b:'#1d2a6b',k:'歷屆試題練習',u:G+'teacher-exam-bank/',i:'teacher',d:'教師資格考試和臺北市國中教師甄試的歷屆試題練習站，也有自編課本。',f:['整份模擬考，或一題一題練習','交卷後看解析，錯題自動收進錯題本','自訂組卷、寫筆記、加入讀書會']},
@@ -114,7 +114,8 @@ const S=[
 {c:'tool',n:'AI 模型圖鑑',b:'#0d4a48',k:'認識各種 AI',u:G+'ai-atlas/',i:'aiatlas',d:'介紹 27 個 AI，從 ChatGPT、DeepSeek 到台灣的 TAIDE 和手機就能跑的小模型，每個都有專屬機器人。',f:['看每個 AI 是誰做的、型號規格和優缺點','選一個用途，看適合的 AI','比較模型大小和價格，查名詞解釋'],a:'資料查到 2026 年 12 月 24 日'},
 {c:'tool',n:'聲音圖鑑',b:'#1f4a5c',k:'音樂與音效',u:G+'sound-atlas/',i:'sound',d:'可以搜尋的音樂與音效網站，收錄 1,250 個聲音，其中 1,058 首是可以整首聽完的長音樂。',f:['打字找風格，或照主題一頁一頁逛','讀書、放鬆、睡前時播長音樂','聽恐怖、搞笑、節慶等風格，收藏喜歡的曲子']},
 {c:'tool',n:'湖邊正念',b:'#7a3a2c',k:'呼吸與靜心',u:G+'mindfulness-lake/',i:'lake',d:'選一個現在的狀態，跟著做幾分鐘的小練習。平常想休息、想專心，或緊張、睡不著都能用。',f:['跟著呼吸、伸展、五感等 21 個練習','一天一個，做完十四天','老師可以直接投影，帶全班做']},
-{c:'tool',n:'股票看板',b:'#24302c',i:'stock',k:'台股與美股',u:'https://stock-lens-fvlb.onrender.com/',d:'寫給新手看的台股、美股看板，介面和名詞解釋都是中文。',f:['看大盤、產業熱力圖和三大法人動向','用條件選股，比較最多四檔','看 K 線、財報和回測'],a:'太久沒人用會休眠，第一次開要等一下'}
+{c:'tool',n:'股票看板',b:'#24302c',i:'stock',k:'台股與美股',u:'https://stock-lens-fvlb.onrender.com/',d:'寫給新手看的台股、美股看板，介面和名詞解釋都是中文。',f:['看大盤、產業熱力圖和三大法人動向','用條件選股，比較最多四檔','看 K 線、財報和回測'],a:'太久沒人用會休眠，第一次開要等一下'},
+{c:'skill',n:'工作面板',b:'#0d3b1c',k:'Claude Code 外掛',u:'https://github.com/102938374jdk/work-panel',i:'workpanel',d:'裝在 Claude Code 右側的面板，用中文告訴你 AI 現在在做什麼，重要的決定不會被訊息蓋掉。',f:['看 AI 正在做什麼、開了幾個子代理','看它做了哪些決定，還有哪些事等你決定','看做完的事有沒有附證據'],a:'要先有 Claude Code 才能安裝，安裝方式寫在 GitHub 頁面。圖片是示意圖'}
 ];
 // 已關閉的網站不顯示（由 site-switch 控制台寫入 status 分支；讀不到就全部顯示）
 try{const r=await fetch('https://raw.githubusercontent.com/102938374jdk/site-hub/status/closed.json',{signal:AbortSignal.timeout(2500)});if(r.ok){const x=await r.json();for(let i=S.length;i--;)if(Object.hasOwn(x,S[i].i))S.splice(i,1)}}catch{}
@@ -122,7 +123,7 @@ try{const r=await fetch('https://raw.githubusercontent.com/102938374jdk/site-hub
 const WANT=[['準備考試',['teacher','social','law','psych']],['學新東西',['ling','aiatlas','words','langmarket']],['準備上課',['tools','lessons','guidance','slidestudio']],['帶學生玩',['shizi','psylab','wanjuan','kids']],['玩遊戲',['yue','mori','umbral','cityhall','moss','wind']],['放鬆一下',['lake','sound','magic','island']]];
 const NEW='deepdive';
 // 每類一間店：色、招牌圖示、介紹
-const SHOP={study:['#2f66b3','M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10','題庫、課本和學習站，照自己的進度讀。'],prep:['#2f8a63','M4 20l1-5L16 4l4 4L9 19zM13 7l4 4','給老師備課和處理事情用的工具。'],teach:['#e07b1f','M5 20V4M5 5h13l-3 4 3 4H5','可以帶全班玩，也能自己玩的學習遊戲。'],game:['#80479e','M7 8h10a4 4 0 014 5l-1 4a2 2 0 01-4 0l-1-1H9l-1 1a2 2 0 01-4 0l-1-4a4 4 0 014-5zM8 11v3M6.500 12.500h3M16 12.500h.01','恐怖、農場、動作、搞怪，都能直接在瀏覽器玩。'],slide:['#c8384f','M3 5h18v11H3zM12 16v4M8 20h8M10 8l5 2.500-5 2.500z','會動的簡報，還有現成模板。'],tool:['#17848c','M9 18V6l10-2v11M9 18a3 2.500 0 11-3-2.500A3 2.500 0 019 18zM19 15a3 2.500 0 11-3-2.500 3 2.500 0 013 2.500z','聽音樂、靜心、看資訊，平常用得到。']};
+const SHOP={study:['#2f66b3','M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10','題庫、課本和學習站，照自己的進度讀。'],prep:['#2f8a63','M4 20l1-5L16 4l4 4L9 19zM13 7l4 4','給老師備課和處理事情用的工具。'],teach:['#e07b1f','M5 20V4M5 5h13l-3 4 3 4H5','可以帶全班玩，也能自己玩的學習遊戲。'],game:['#80479e','M7 8h10a4 4 0 014 5l-1 4a2 2 0 01-4 0l-1-1H9l-1 1a2 2 0 01-4 0l-1-4a4 4 0 014-5zM8 11v3M6.500 12.500h3M16 12.500h.01','恐怖、農場、動作、搞怪，都能直接在瀏覽器玩。'],slide:['#c8384f','M3 5h18v11H3zM12 16v4M8 20h8M10 8l5 2.500-5 2.500z','會動的簡報，還有現成模板。'],tool:['#17848c','M9 18V6l10-2v11M9 18a3 2.500 0 11-3-2.500A3 2.500 0 019 18zM19 15a3 2.500 0 11-3-2.500 3 2.500 0 013 2.500z','聽音樂、靜心、看資訊，平常用得到。'],skill:['#1c7a3a','M3 5h18v14H3zM7 10l3 2.500-3 2.500M12.500 15H17','裝進 AI 助手的外掛和 Skill，不是網站，要照說明安裝。']};
 const HOME='M4 11l8-7 8 7v9h-5v-6H9v6H4z',$=i=>document.getElementById(i),view=$('view'),root=document.documentElement;
 const ico=d=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const by=i=>S.find(s=>s.i===i),of=c=>S.filter(s=>s.c===c),cs=cats.filter(c=>of(c[0]).length);
@@ -135,6 +136,7 @@ prep:()=>R(20,206,58,36,'#24503f',2,'stroke="#b98549" stroke-width="4"')+P('M28 
 teach:()=>R(20,234,22,20,'#d8402b',2)+R(44,234,22,20,'#2f66b3',2)+R(32,212,22,20,'#ffd23f',2)+P('M72 254l13-34 13 34z','#2f8a63')+Q(85,216,5,'#ffd23f')+R(16,254,86,4,'#17304a'),
 game:()=>P('M36 202h42l5 18-6 10v26H37V230l-6-10z','#80479e')+R(41,208,32,20,'#17304a',2)+P('M46 222h5v-5h6v-4h5','none','stroke="#8ff0c0" stroke-width="3"')+Q(50,238,3.5,'#ffd23f')+Q(63,238,3.5,'#d8402b')+R(16,254,86,4,'#17304a'),
 slide:()=>R(22,204,74,44,'#fff',2,'stroke="#17304a" stroke-width="4"')+P('M52 215l18 11-18 11z','#c8384f')+R(16,254,86,4,'#17304a'),
+skill:()=>R(20,206,78,42,'#07150c',3,'stroke="#17304a" stroke-width="4"')+P('M29 217l8 6-8 6M43 230h18','none','stroke="#39ff14" stroke-width="3"')+R(70,216,18,4,'#39ff14')+R(16,254,86,4,'#17304a'),
 tool:()=>R(20,230,48,24,'#b9652f',3)+Q(38,242,8,'#17304a')+Q(38,242,2.5,'#ffd23f')+P('M54 230q2-26 34-28v26q-22-4-28 4z','#ffd23f')+R(16,254,86,4,'#17304a')};
 const ROOF={
 study:c=>P('M6 96L80 44l74 52z',c)+Q(80,76,9,'var(--wall)'),
@@ -142,6 +144,7 @@ prep:c=>R(4,84,152,14,c,2)+R(106,54,18,32,'#b9652f')+R(102,50,26,7,'#17304a'),
 teach:c=>P('M6 98V80h20V64h22V80h20V64h24V80h20V64h22V80h20v18z',c)+P('M80 66V28h26l-7 8 7 8H83','#ffd23f','stroke="#17304a" stroke-width="3"'),
 game:c=>P('M6 98Q10 48 80 46t74 52z',c)+Q(80,44,9,'#ffd23f'),
 slide:c=>P('M6 98V72h34V52h80v20h34v26z',c)+[30,55,80,105,130].map(x=>Q(x,86,4,'#ffd23f')).join(''),
+skill:c=>R(6,72,148,26,c,3)+R(76,40,5,34,'#17304a')+Q(78.5,38,8,'#39ff14')+[24,44,64,96,116,136].map(x=>R(x-6,80,12,8,'#39ff14',1)).join(''),
 tool:c=>P('M4 98L26 62h108l22 36z',c)+[44,80,116].map(x=>P(`M${x-11} 98V80a11 11 0 0122 0v18z`,'var(--glass)')).join('')};
 const shop=(k,x=0)=>{const c=SHOP[k][0];return`<g transform="translate(${x} 0)">${R(8,96,144,204,'var(--wall)')}${P('M128 96h24v204h-24z','#17304a','opacity=".1"')}${ROOF[k](c)}
 ${R(22,110,30,40,'var(--glass)',3)}${R(108,110,30,40,'var(--glass)',3)}${P('M37 110v40M123 110v40','none','stroke="var(--wall)" stroke-width="3"')}${Q(80,130,21,c)}<path transform="translate(66 116) scale(1.170)" d="${SHOP[k][1]}" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -156,19 +159,19 @@ $('side').innerHTML=`<a class="logo" href="#home"><svg viewBox="0 0 32 32" aria-
 const card=s=>`<a class="card" href="#${s.i}"><span class="im"><img src="img/${s.i}.jpg" alt="" loading="lazy"></span><b>${s.n}</b><i>${s.k}</i></a>`;
 let want=0;
 const home=()=>{const n=by(NEW),W=WANT.map(([t,l])=>[t,l.map(by).filter(Boolean).slice(0,4)]).filter(x=>x[1].length);
- view.innerHTML=`<section class="hero home"><div class="txt pad"><div><h1>我的網站總集</h1><p>${S.length} 個自己做的網站，有的拿來讀書，有的拿來玩。</p></div><div class="cta">${n?`<a class="btn" href="#${n.i}">最新：${n.n}</a>`:''}<button class="btn ${n?'b2':''}" id="lucky" type="button">隨便逛一間</button></div></div>${street()}</section><section class="sec pad"><h2>今天想做什麼？</h2><div class="chips">${W.map((x,i)=>`<button type="button" data-w="${i}">${x[0]}</button>`).join('')}</div><div class="grid" id="g"></div></section>`;
+ view.innerHTML=`<section class="hero home"><div class="txt pad"><div><h1>我的網站總集</h1><p>${S.filter(s=>s.c!=='skill').length} 個自己做的網站，有的拿來讀書，有的拿來玩。</p></div><div class="cta">${n?`<a class="btn" href="#${n.i}">最新：${n.n}</a>`:''}<button class="btn ${n?'b2':''}" id="lucky" type="button">隨便逛一間</button></div></div>${street()}</section><section class="sec pad"><h2>今天想做什麼？</h2><div class="chips">${W.map((x,i)=>`<button type="button" data-w="${i}">${x[0]}</button>`).join('')}</div><div class="grid" id="g"></div></section>`;
  const draw=()=>{view.querySelectorAll('[data-w]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.w===want));$('g').innerHTML=W[want][1].map(card).join('')};
  view.querySelector('.chips').onclick=e=>{const b=e.target.closest('button');if(b){want=+b.dataset.w;draw()}};$('lucky').onclick=()=>location.hash=S[Math.random()*S.length|0].i;draw()};
 const cat=c=>{view.innerHTML=`<section class="hero cat"><div class="txt pad"><h1>${c[1]}</h1><p>${SHOP[c[0]][2]}</p></div><svg viewBox="-20 20 200 300" aria-hidden="true">${shop(c[0])}${ground(160)}</svg></section><section class="sec pad"><div class="grid">${of(c[0]).map(card).join('')}</div></section>`};
 const site=s=>{const l=of(s.c).filter(x=>x!==s),k=l.length,at=of(s.c).indexOf(s),more=[...l.slice(at),...l.slice(0,at)].slice(0,4);
- view.innerHTML=`<section class="one" style="--b:${s.b}"><div class="pad"><a class="back" href="#${s.c}">${ico('M15 5l-7 7 7 7')}${cats.find(c=>c[0]===s.c)[1]}</a><div class="duo"><div><h1>${s.n}</h1><p>${s.d}</p><a class="btn" href="${s.u}" target="_blank" rel="noopener">打開網站</a></div><a class="shot" href="${s.u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/${s.i}.jpg" alt=""></a></div></div></section><section class="sec pad"><h2>可以做什麼</h2><ul class="facts">${s.f.map(x=>`<li>${ico('M5 13l4 4L19 7')}<span>${x}</span></li>`).join('')}</ul>${s.a?`<p class="note">小提醒：${s.a}</p>`:''}</section>${k?`<section class="sec pad" style="padding-top:0"><h2>同一類的其他網站</h2><div class="grid">${more.map(card).join('')}</div></section>`:''}`};
+ view.innerHTML=`<section class="one" style="--b:${s.b}"><div class="pad"><a class="back" href="#${s.c}">${ico('M15 5l-7 7 7 7')}${cats.find(c=>c[0]===s.c)[1]}</a><div class="duo"><div><h1>${s.n}</h1><p>${s.d}</p><a class="btn" href="${s.u}" target="_blank" rel="noopener">${s.c==='skill'?'到 GitHub 安裝':'打開網站'}</a></div><a class="shot" href="${s.u}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="img/${s.i}.jpg" alt=""></a></div></div></section><section class="sec pad"><h2>可以做什麼</h2><ul class="facts">${s.f.map(x=>`<li>${ico('M5 13l4 4L19 7')}<span>${x}</span></li>`).join('')}</ul>${s.a?`<p class="note">小提醒：${s.a}</p>`:''}</section>${k?`<section class="sec pad" style="padding-top:0"><h2>同一類的其他${s.c==='skill'?'外掛':'網站'}</h2><div class="grid">${more.map(card).join('')}</div></section>`:''}`};
 
 const menu=o=>{root.classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o)};
 $('menu').onclick=()=>{menu(true);$('side').querySelector('a').focus()};$('shade').onclick=()=>menu(false);
 $('side').onclick=e=>{if(e.target.closest('a'))menu(false)};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&root.classList.contains('open')){menu(false);$('menu').focus()}});
 const go=()=>{const id=location.hash.slice(1),c=cs.find(x=>x[0]===id),s=by(id);c?cat(c):s?site(s):home();
- view.insertAdjacentHTML('beforeend','<footer class="pad">點「打開網站」會開新分頁。</footer>');
+ view.insertAdjacentHTML('beforeend','<footer class="pad">點「打開網站」或「到 GitHub 安裝」會開新分頁。</footer>');
  document.title=(c?c[1]+'｜':s?s.n+'｜':'')+'我的網站總集';const on=c?id:s?s.c:'home';document.querySelectorAll('#side [data-k]').forEach(a=>a.dataset.k===on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)};
 addEventListener('hashchange',()=>{go();view.focus({preventScroll:true})});go();
 })();
